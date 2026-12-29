@@ -1,0 +1,18 @@
+.missing {
+  /* Deja sitio a la cabecera fija. */
+  padding: calc(var(--spacing-xl) + 4rem) 0 var(--spacing-xl);
+}
+
+p {
+  max-width: 52ch;
+  margin-top: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+.missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}

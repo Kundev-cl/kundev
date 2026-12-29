@@ -33,4 +33,5 @@ export const FOOTER_LINKS: readonly NavLink[] = [
   { label: 'Nosotros', path: '/nosotros' },
   { label: 'Misión y visión', path: '/manifiesto' },
   { label: 'Cotizar', path: '/cotizar' },
+  { label: 'Privacidad', path: '/privacidad' },
 ];

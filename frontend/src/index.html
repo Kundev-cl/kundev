@@ -59,23 +59,6 @@
     ]
   }
   </script>
-
-  <!-- Google Analytics 4: solo en kundev.cl. En el sitio de prueba y en local no se carga,
-       para no mezclar esas visitas con las reales ni dejar cookies ahí.
-       TODO(contenido): falta decidir el consentimiento de cookies (Ley 21.719, vigente desde el
-       1 de diciembre de 2026). -->
-  <script>
-    if (/(^|\.)kundev\.cl$/.test(location.hostname)) {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { dataLayer.push(arguments); };
-      gtag('js', new Date());
-      gtag('config', 'G-F3B8L0FHGW');
-      var ga = document.createElement('script');
-      ga.async = true;
-      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-F3B8L0FHGW';
-      document.head.appendChild(ga);
-    }
-  </script>
 </head>
 <body>
   <app-root></app-root>

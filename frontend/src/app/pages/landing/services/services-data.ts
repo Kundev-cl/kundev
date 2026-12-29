@@ -47,7 +47,7 @@ export const SERVICES: Service[] = [
     items: [
       'Revisión periódica de que el sitio esté en línea y seguro',
       'Actualizaciones técnicas y copias de seguridad',
-      'Cambios de textos, fotos, noticias y productos, dentro de las horas del plan',
+      'Cambios de textos, fotos, noticias y productos, dentro de lo que incluye su plan',
       'También para sitios hechos por otros, después de revisarlos',
     ],
     cta: { label: 'Cotizar un plan mensual', necesita: 'mantenimiento' },

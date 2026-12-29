@@ -48,10 +48,11 @@ describe('Cotizar', () => {
     const http = TestBed.inject(HttpTestingController);
     const c = fixture.componentInstance;
     expect(c.form.controls.necesita.value).toBe('sistema-a-medida');
-    c.form.patchValue({ email: 'a@b.cl', rubro: 'Ferretería', idea: 'Quiero controlar mi bodega' });
+    c.form.patchValue({ email: 'a@b.cl', telefono: '+56 9 1234 5678', rubro: 'Ferretería', idea: 'Quiero controlar mi bodega' });
     c.submit();
     const req = http.expectOne('https://api.web3forms.com/submit');
     expect(req.request.body.necesita).toContain('Sistema a medida');
+    expect(req.request.body.telefono).toBe('+56 9 1234 5678');
     expect(req.request.body.rubro).toBe('Ferretería');
   });
 

@@ -60,6 +60,7 @@ export class Cotizar {
   readonly form = this.fb.nonNullable.group({
     nombre: [''],
     email: ['', [Validators.required, Validators.email]],
+    telefono: [''],
     necesita: [this.necesidadInicial(), [Validators.required]],
     rubro: [''],
     idea: ['', [Validators.required, Validators.minLength(10)]],
@@ -91,6 +92,7 @@ export class Cotizar {
         from_name: 'KunDev Web',
         name: value.nombre || 'Sin nombre',
         email: value.email,
+        telefono: value.telefono || 'No indicado',
         necesita: necesidad,
         rubro: value.rubro || 'No indicado',
         message: value.idea,

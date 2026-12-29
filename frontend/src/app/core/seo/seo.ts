@@ -15,6 +15,8 @@ export interface SeoData {
   description: string;
   /** Ruta absoluta que se publica como canónica, con barra inicial. */
   path: string;
+  /** `true` en páginas que no deben aparecer en buscadores (la de error 404). */
+  noindex?: boolean;
 }
 
 const SITE_URL = 'https://kundev.cl';
@@ -41,6 +43,12 @@ export class SeoTitleStrategy extends TitleStrategy {
     const seo = this.resolveSeoData(snapshot);
     if (seo === undefined) {
       return;
+    }
+
+    if (seo.noindex) {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    } else {
+      this.meta.removeTag("name='robots'");
     }
 
     const url = `${SITE_URL}${seo.path}`;

@@ -2,7 +2,20 @@ import { Routes } from '@angular/router';
 import { Landing } from './pages/landing/landing';
 import type { SeoData } from './core/seo/seo';
 
-// La portada va en el paquete inicial; las otras tres páginas se cargan al entrar
+/** Página de error: la usan `/404` y cualquier dirección que no exista. */
+const NO_ENCONTRADA = {
+  loadComponent: () => import('./pages/no-encontrada/no-encontrada').then((m) => m.NoEncontrada),
+  title: 'Página no encontrada | KunDev',
+  data: {
+    seo: {
+      description: 'La página que busca no existe o cambió de dirección.',
+      path: '/404',
+      noindex: true
+    } satisfies SeoData
+  }
+};
+
+// La portada va en el paquete inicial; las demás páginas se cargan al entrar
 // (`loadComponent`). El prerenderizado las resuelve igual y cada una queda como
 // HTML estático; con esto el JavaScript de la portada no arrastra Forms ni los
 // estilos de /manifiesto, que pesan en la hidratación de un móvil lento.
@@ -60,5 +73,21 @@ export const routes: Routes = [
       } satisfies SeoData
     }
   },
-  { path: '**', redirectTo: '' }
+  {
+    path: 'privacidad',
+    loadComponent: () => import('./pages/privacidad/privacidad').then((m) => m.Privacidad),
+    title: 'Política de privacidad | KunDev',
+    data: {
+      seo: {
+        description:
+          'Qué datos recibe KunDev por su sitio web, para qué los usa, qué servicios participan y ' +
+          'cómo pedir que se corrijan o se eliminen.',
+        path: '/privacidad'
+      } satisfies SeoData
+    }
+  },
+  // `/404` se prerenderiza para que `scripts/pagina-404.mjs` lo copie como `404.html`, el archivo que
+  // el servidor entrega con código 404. `**` muestra la misma página al hidratar o navegar.
+  { path: '404', ...NO_ENCONTRADA },
+  { path: '**', ...NO_ENCONTRADA }
 ];

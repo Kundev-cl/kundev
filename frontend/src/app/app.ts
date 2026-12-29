@@ -3,16 +3,18 @@ import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import Lenis from 'lenis';
 import { SiteFooter } from './core/layout/site-footer';
+import { AnalyticsNotice } from './core/analytics/analytics-notice';
 import { SiteHeader } from './core/layout/site-header';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader, SiteFooter],
+  imports: [RouterOutlet, SiteHeader, SiteFooter, AnalyticsNotice],
   // La cabecera y el pie se montan una sola vez; cada ruta aporta solo su <main>.
   template: `
     <app-site-header />
     <router-outlet />
     <app-site-footer />
+    <app-analytics-notice />
   `
 })
 export class App implements OnDestroy {
