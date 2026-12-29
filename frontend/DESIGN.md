@@ -43,7 +43,7 @@ No solo crear software, sino generar oportunidades para las empresas y los nuevo
 | `--color-sand` | `#FAFAF9` | Fondos de secciones alternas |
 | `--color-border` | `#EAEAEA` | Bordes de 1px |
 
-* **Fondo base:** blanco; crema en el hero; navy en las franjas oscuras (franja regional, cierre, puente del Manifiesto).
+* **Fondo base:** blanco; crema en el hero; navy en las franjas oscuras (cierre, puente del Manifiesto).
 * **Botón principal:** navy con texto blanco. Sobre navy, naranjo con texto navy (4,6:1). Nunca texto blanco sobre naranjo (3,6:1).
 * **Foco:** anillo naranjo de 2 px.
 

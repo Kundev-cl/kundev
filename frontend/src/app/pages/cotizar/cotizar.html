@@ -46,6 +46,11 @@
         </label>
 
         <label class="cot-field">
+          <span>Teléfono o WhatsApp <small>(opcional)</small></span>
+          <input type="tel" formControlName="telefono" autocomplete="tel" placeholder="+56 9 1234 5678" />
+        </label>
+
+        <label class="cot-field">
           <span>¿Qué necesita?</span>
           <select formControlName="necesita">
             <option value="" disabled>Elija una opción</option>
@@ -99,6 +104,10 @@
             Enviar solicitud
           }
         </button>
+
+        <p class="cot-privacy">
+          Usamos estos datos solo para responderle. <a routerLink="/privacidad">Política de privacidad</a>
+        </p>
       </form>
     }
   </div>

@@ -14,7 +14,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('BASE_URL', 'http://localhost:4313').rstrip('/')
-ROUTES = ['', 'cotizar', 'nosotros', 'manifiesto']
+ROUTES = ['', 'cotizar', 'nosotros', 'manifiesto', 'privacidad']
 AXE = (Path(__file__).resolve().parent.parent / 'node_modules/axe-core/axe.min.js').read_text()
 fallos: list[str] = []
 
@@ -47,7 +47,7 @@ def ir(pg, ruta: str, espera: int = 1200) -> None:
 
 
 def prueba_axe(b) -> None:
-    print('\n[axe] WCAG 2.1 AA y buenas prácticas, 4 rutas a 1280 y 360 px')
+    print('\n[axe] WCAG 2.1 AA y buenas prácticas, 5 rutas a 1280 y 360 px')
     for ancho, nombre in ((1280, 'escritorio'), (360, 'móvil')):
         pg = b.new_page(viewport={'width': ancho, 'height': 850})
         for r in ROUTES:
@@ -211,7 +211,26 @@ def prueba_demo_tickets(b) -> None:
 
 
 def prueba_consola(b) -> None:
-    print('\n[consola] sin errores en las 4 rutas')
+    print('\n[privacidad y 404] aviso de medición y página de error')
+    pg = b.new_page(viewport={'width': 360, 'height': 780})
+    ir(pg, '')
+    ok(pg.locator('app-analytics-notice .notice').count() == 0, 'el aviso no tapa el botón Cotizar al entrar')
+    recorrer(pg)
+    ok(pg.locator('app-analytics-notice .notice').count() == 1, 'el aviso aparece al bajar por la página')
+    ok(pg.locator('script[src*="googletagmanager"]').count() == 0, 'Analytics no se carga sin permiso')
+    pg.click('app-analytics-notice button:has-text("No, gracias")')
+    ir(pg, 'privacidad')
+    ok(pg.locator('app-analytics-notice .notice').count() == 0, 'la respuesta se recuerda')
+    pg.click('button:has-text("Cambiar mi respuesta")')
+    pg.wait_for_timeout(300)
+    ok(pg.locator('app-analytics-notice .notice').count() == 1, 'la respuesta se puede cambiar')
+    r = pg.goto(f'{BASE}/no-existe', wait_until='networkidle')
+    ok(r.status == 404, f'una dirección que no existe responde 404 ({r.status})')
+    ok('No encontramos esta página' in pg.inner_text('h1'), 'la página de error se mantiene al hidratar')
+    ok(pg.get_attribute('meta[name="robots"]', 'content') == 'noindex', 'la página de error lleva noindex')
+    pg.close()
+
+    print('\n[consola] sin errores en las 5 rutas')
     for ancho in (1280, 360):
         pg = b.new_page(viewport={'width': ancho, 'height': 850})
         errores = []

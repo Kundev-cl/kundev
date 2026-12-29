@@ -67,6 +67,49 @@
     </section>
   }
 
+  <!-- La planilla se muestra solo en imágenes: el archivo no se publica, se pide por WhatsApp. -->
+  <section id="planilla" class="sheet-section">
+    <div class="container">
+      <div class="sheet-grid">
+        <div>
+          <h2 class="section-title">Una planilla para ordenar el dinero del mes</h2>
+          <p class="sheet-text">
+            Usted escribe cuatro datos al mes: lo que recibe, sus gastos fijos, sus gastos variables y qué
+            porcentaje quiere ahorrar. La planilla calcula cuánto le queda libre y avisa si falta dinero.
+          </p>
+          <p class="sheet-text">En la misma hoja marca las cuentas que ya pagó y ve cuáles siguen pendientes.</p>
+          <app-whatsapp-link
+            class="sheet-link"
+            label="Pedir la planilla por WhatsApp"
+            message="Hola, vi la planilla de presupuesto mensual en su sitio y quiero saber más."
+          />
+        </div>
+        <img
+          src="/planilla/cuentas.webp"
+          width="827"
+          height="609"
+          loading="lazy"
+          decoding="async"
+          alt="Lista de cuentas de ejemplo, como arriendo, agua e internet, con las pagadas marcadas mes a mes: 4 pagadas y 2 pendientes en junio"
+        />
+      </div>
+      <figure class="sheet-figure">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/planilla/presupuesto-movil.webp" width="840" height="526" />
+          <img
+            src="/planilla/presupuesto.webp"
+            width="1400"
+            height="715"
+            loading="lazy"
+            decoding="async"
+            alt="Presupuesto de ejemplo de enero a diciembre, con el ingreso, los gastos fijos, los gastos variables y el porcentaje de ahorro de cada mes"
+          />
+        </picture>
+        <figcaption>Ejemplo con datos ficticios.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section id="proceso" class="process-section">
     <div class="container">
       <div class="section-header">
@@ -85,7 +128,7 @@
             <div class="process-text">
               <span class="process-number" aria-hidden="true">01</span>
               <h3>Conversamos</h3>
-              <p>Nos cuenta qué necesita y qué quiere lograr. Con eso le enviamos por escrito el alcance, el precio y los plazos. En Arica, podemos reunirnos en persona.</p>
+              <p>Nos cuenta qué necesita y qué quiere lograr. Con eso le enviamos por escrito el alcance, el precio y los plazos. El trabajo comienza con un pago inicial.</p>
             </div>
             <div class="process-visual">
               <div class="service-visual">
@@ -118,7 +161,7 @@
             <div class="process-text">
               <span class="process-number" aria-hidden="true">02</span>
               <h3>Construimos y revisamos con usted</h3>
-              <p>Diseñamos y programamos, hacemos las revisiones que incluye su plan y probamos todo hasta que usted lo apruebe.</p>
+              <p>Trabajamos por etapas cortas, llamadas sprints. En cada una le mostramos el avance, y el resto del pago se hace según ese avance. Antes de publicar, usted da el visto bueno.</p>
             </div>
           </li>
           <li class="process-step">
@@ -127,7 +170,7 @@
             <div class="process-text">
               <span class="process-number" aria-hidden="true">03</span>
               <h3>Publicamos y seguimos con usted</h3>
-              <p>Lo ponemos en línea, le entregamos los accesos y lo capacitamos. Si quiere, después lo mantenemos con un plan mensual.</p>
+              <p>Lo ponemos en línea. La entrega de accesos y la capacitación quedan definidas en su propuesta. Si quiere, después lo mantenemos con un plan mensual.</p>
             </div>
             <div class="process-visual">
               <div class="service-visual">
@@ -160,23 +203,15 @@
         <div class="mission-body">
           <p>KunDev nació en Arica. Queremos que las empresas de la región tengan buen software y que los jóvenes de la zona tengan dónde trabajar en tecnología.</p>
           <p>Nos inspira el Kuntur, el cóndor andino que sobrevuela el Valle de Azapa y el Morro de Arica.</p>
+          <p>En Arica nos reunimos en persona. Si su negocio está en otra región, trabajamos a distancia.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TODO(contenido): sección #proyectos (2–3 casos reales con imagen, rubro y una línea de resultado) y
-       contadores de la franja regional (proyectos, años, clientes). Se omiten hasta que el equipo entregue
+       contadores (proyectos, años, clientes). Se omiten hasta que el equipo entregue
        datos reales y permiso para publicarlos. -->
-  <section class="region-band">
-    <svg appPixelSteps class="region-band-steps"></svg>
-    <div class="container">
-      <svg appKunturMark class="region-band-mark"></svg>
-      <h2 class="region-band-title">En Arica nos reunimos en persona.</h2>
-      <p class="region-band-text">Si su negocio está en otra región, trabajamos a distancia.</p>
-    </div>
-  </section>
-
   <section class="landing-team">
     <div class="container">
       <div class="section-header">

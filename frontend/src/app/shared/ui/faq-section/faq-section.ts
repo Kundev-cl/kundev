@@ -43,6 +43,11 @@ export class FaqSection {
         'Nada. Nos cuenta qué necesita y le respondemos con una propuesta por escrito, sin costo y sin compromiso.',
     },
     {
+      question: '¿Cómo se paga un proyecto?',
+      answer:
+        'Se comienza con un pago inicial y el resto se paga según el avance de cada sprint, que es una etapa corta de trabajo. Los montos y las fechas quedan por escrito en su cotización.',
+    },
+    {
       question: '¿Pueden mantener mi sitio después de entregarlo?',
       answer: `Sí. Tenemos planes mensuales de soporte, mantenimiento y administración de contenido, desde ${pesos(PLANES_MENSUALES[0].desde)} + IVA al mes. También podemos encargarnos de un sitio que hizo otra persona, después de revisarlo.`,
     },

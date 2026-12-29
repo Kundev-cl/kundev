@@ -1,0 +1,45 @@
+.privacy {
+  /* Deja sitio a la cabecera fija. */
+  padding: calc(var(--spacing-xl) + 3.5rem) 0 var(--spacing-xl);
+}
+
+/* Columna de lectura alineada a la izquierda con el resto del sitio. */
+h1,
+h2,
+p,
+ul {
+  max-width: 65ch;
+}
+
+h1 {
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+p,
+li {
+  color: var(--color-text-muted);
+  line-height: 1.65;
+}
+
+ul {
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+}
+
+a {
+  color: var(--color-orange-text);
+  text-decoration: underline;
+}
+
+button {
+  margin-top: 1rem;
+}
